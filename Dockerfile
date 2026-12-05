@@ -9,7 +9,7 @@ WORKDIR /app
 
 # duckdb/pyarrow need libgomp; reportlab uses freetype for PDF text.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libgomp1 libfreetype6 \
+    && apt-get install -y --no-install-recommends libgomp1 libfreetype6 git \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
