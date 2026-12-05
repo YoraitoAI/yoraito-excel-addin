@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoraito Model Diff for Excel</title>
+  <meta name="description" content="Compare two versions of an Excel model and see what changed: values, formulas, structure and broken checks. One click in Excel.">
+  <link rel="icon" href="/assets/icon-32.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="site">
+    <header class="site-nav">
+      <a class="brand" href="/">
+        <img src="/assets/icon-32.png" alt="">
+        <span class="brand-name">Yoraito</span>
+      </a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="/taskpane.html">Try it</a>
+        <a href="/support">Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>See what changed in the model. <em>Before it costs you.</em></h1>
+          <p>Yoraito compares two versions of an Excel workbook — values, formulas, inserted rows, renamed sheets and the cells that quietly break. One click in Excel, no install on the accountant’s machine.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/manifest.xml">Download the Excel add-in</a>
+            <a class="btn btn-ghost" href="/taskpane.html">Try it in your browser</a>
+          </div>
+          <p class="hero-meta">For Excel on Windows, Mac and the web · No account · Files deleted after the comparison</p>
+        </div>
+
+        <div class="visual" aria-label="Example comparison result">
+          <div class="visual-head"><span>P&amp;L · FY2026 Plan</span><span>v3 → v4</span></div>
+          <div class="visual-row"><span>B4</span><span>Revenue</span><span>42,000</span></div>
+          <div class="visual-row changed"><span>C4</span><span>Revenue</span><span>46,500</span></div>
+          <div class="visual-row"><span>C7</span><span>Gross profit</span><span>18,200</span></div>
+          <div class="visual-row added"><span>C9</span><span>Customer success</span><span>—</span></div>
+          <div class="visual-row changed"><span>C12</span><span>EBITDA</span><span>7,950</span></div>
+          <div class="visual-row removed"><span>C14</span><span>Old allocation</span><span>1,200</span></div>
+          <div class="visual-foot"><span class="dot"></span><span>1,267 changes · 10 checks to review · 1,017 high-impact</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <h2>Two clicks, one clear answer</h2>
+        <p class="sub">You already have the two versions. Yoraito does the part that takes an afternoon.</p>
+        <div class="steps">
+          <div class="step-item">
+            <div class="num">1</div>
+            <h3>Open the newer workbook</h3>
+            <p>Work in Excel as usual. The add-in lives on the Home tab. Save the file first if you have unsaved edits.</p>
+          </div>
+          <div class="step-item">
+            <div class="num">2</div>
+            <h3>Choose the other version</h3>
+            <p>Pick the older file from your computer, OneDrive or a shared drive. Tell Yoraito which one is newer.</p>
+          </div>
+          <div class="step-item">
+            <div class="num">3</div>
+            <h3>Review what moved</h3>
+            <p>See the changed cells, the formulas behind them, structural edits and the checks that now fail. Download the full report or a highlighted workbook.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Built for the way accountants review a model</h2>
+        <p class="sub">Not a cell-by-cell spreadsheet compare. A review of what the change does to the model.</p>
+        <div class="features">
+          <div class="feature">
+            <div class="mark">ƒ</div>
+            <h3>Formulas, not just values</h3>
+            <p>See a formula change even when the number looks the same, and a value that moved because something upstream changed.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">↕</div>
+            <h3>Structure-aware</h3>
+            <p>Inserted rows and columns, renamed sheets and moved lines are reported once — not as hundreds of false cell changes.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">!</div>
+            <h3>Broken checks surface first</h3>
+            <p>Lost references, formulas reading a blank inserted row, and formulas whose saved value did not move are called out for review.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">↙</div>
+            <h3>Impact, ranked</h3>
+            <p>Changes that feed ten or more downstream cells are marked high-impact, so the review starts where the risk is.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">◫</div>
+            <h3>A report you can file</h3>
+            <p>Download a self-contained HTML report, a JSON result, or the newer workbook with changes painted in green, red and amber.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">⌁</div>
+            <h3>Excel, Windows and Mac</h3>
+            <p>One manifest. A Microsoft 365 admin can deploy it centrally, or you can sideload it for a pilot. No Python, no local server.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="trust">
+          <div>
+            <h2>Your files are not the product.</h2>
+            <p>Yoraito does not keep your workbooks. The two files are sent over HTTPS for the length of one comparison, processed in a private temporary directory, and deleted immediately. No account, no database, no training on your data.</p>
+            <p class="mini">For firms that cannot send a file to a cloud service, the same engine runs locally in the <a href="https://github.com/YoraitoAI/yoraito-model-diff/releases/tag/claude-v0.1.0" target="_blank" rel="noopener">Claude Desktop extension</a>.</p>
+          </div>
+          <div class="trust-card">
+            <strong>What we keep</strong>
+            A comparison reference, the file sizes, the change counts and standard server logs for security. Not the workbooks, not the cell contents.
+            <br><br>
+            <a href="/privacy">Read the privacy note →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install">
+        <h2>Get it into Excel</h2>
+        <p class="sub">Download the manifest and give it to your Microsoft 365 admin, or sideload it yourself for a test.</p>
+        <div class="features">
+          <div class="feature">
+            <div class="mark">A</div>
+            <h3>For a firm</h3>
+            <p>The admin uploads <code>yoraito-excel-manifest.xml</code> in the Microsoft 365 admin center under Settings → Integrated apps. Users get the Yoraito button on the Home tab.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">B</div>
+            <h3>For a pilot</h3>
+            <p>In Excel, go to Home → Add-ins → More Add-ins → My Add-ins → Upload My Add-in and choose the manifest. Takes about a minute per machine.</p>
+          </div>
+          <div class="feature">
+            <div class="mark">C</div>
+            <h3>In the browser</h3>
+            <p>No Excel? <a href="/taskpane.html">Open the task pane</a> and compare two files in the browser. The result is the same engine.</p>
+          </div>
+        </div>
+        <div class="hero-actions" style="margin-top: 22px;">
+          <a class="btn btn-primary" href="/manifest.xml">Download manifest</a>
+          <a class="btn btn-ghost" href="/support">Install help</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Yoraito · Model Diff for Excel</span>
+      <nav>
+        <a href="/privacy">Privacy</a>
+        <a href="/support">Support</a>
+        <a href="https://github.com/YoraitoAI/yoraito-excel-addin" target="_blank" rel="noopener">Source</a>
+        <a href="https://github.com/YoraitoAI/yoraito-excel-addin/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

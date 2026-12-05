@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Yoraito Model Diff</title>
+  <link rel="icon" href="/assets/icon-32.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="doc">
+    <a class="brand" href="/"><img src="/assets/icon-32.png" alt=""><span class="brand-name">Yoraito</span></a>
+    <h1>Support</h1>
+    <p class="updated">Yoraito Model Diff for Excel · version 0.1.0</p>
+
+    <h2>The Yoraito button is missing</h2>
+    <p>The add-in is a manifest, not an installer. A Microsoft 365 admin can deploy it centrally from <strong>Settings → Integrated apps</strong> in the Microsoft 365 admin center. For a test machine, open Excel, go to <strong>Home → Add-ins → More Add-ins → My Add-ins → Upload My Add-in</strong> and choose the manifest downloaded from the <a href="/manifest.xml">download page</a>. Restart Excel after the upload. The button appears on the Home tab in the Yoraito group.</p>
+
+    <h2>The pane says the service is not responding</h2>
+    <p>Check your internet connection and try again. The comparison service is a public HTTPS endpoint; a corporate proxy or firewall must allow it. If the rest of Microsoft 365 works and Yoraito does not, send us the comparison reference shown at the bottom of the result and the time of the request.</p>
+
+    <h2>A comparison is slow or fails</h2>
+    <p>Large models take longer. The service accepts workbooks up to 40 MB each and stops a parse that runs too long. For very large files, close other memory-heavy workbooks, save the file as .xlsx (not .xls), and try again. If a workbook has a password or is corrupt, Excel must open it before Yoraito can read it.</p>
+
+    <h2>Which workbook is “before” and which is “after”?</h2>
+    <p>Tell the pane whether the workbook you have open is the newer or the older version. The picked file becomes the other side. If you use the browser version, the first file is the before version and the second is the after version.</p>
+
+    <h2>Where are my files stored?</h2>
+    <p>They are not stored. The two files are processed in a temporary directory for one request and deleted immediately. See the <a href="/privacy">privacy note</a> for the exact flow.</p>
+
+    <h2>Can the files stay on my machine?</h2>
+    <p>Yes, with the local Claude Desktop extension. It runs the same comparison engine on your computer and never uploads the workbooks to Yoraito. Download it from the <a href="https://github.com/YoraitoAI/yoraito-model-diff/releases/tag/claude-v0.1.0" target="_blank" rel="noopener">Claude Desktop release</a>. The hosted Excel add-in is the zero-install option; the local extension is the no-cloud option.</p>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:support@yoraito.ai">support@yoraito.ai</a> with the comparison reference, the Excel version (Windows, Mac or web), and what you expected to see. For bugs in the engine or the add-in, open an issue at <a href="https://github.com/YoraitoAI/yoraito-excel-addin/issues" target="_blank" rel="noopener">github.com/YoraitoAI/yoraito-excel-addin</a>.</p>
+
+    <p style="margin-top: 28px;"><a href="/">← Back to Yoraito Model Diff</a></p>
+  </div>
+</body>
+</html>

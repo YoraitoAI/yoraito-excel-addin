@@ -1,0 +1,1 @@
+yoraito-model-diff[web] @ git+https://github.com/YoraitoAI/yoraito-model-diff@a5d84d8229637a112a8ce008991f0686ca86570e

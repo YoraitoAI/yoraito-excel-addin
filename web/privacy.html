@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Yoraito Model Diff</title>
+  <link rel="icon" href="/assets/icon-32.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="doc">
+    <a class="brand" href="/"><img src="/assets/icon-32.png" alt=""><span class="brand-name">Yoraito</span></a>
+    <h1>Privacy note</h1>
+    <p class="updated">Effective 6 December 2026 · Applies to the hosted Yoraito Model Diff add-in for Excel</p>
+
+    <p>Yoraito compares two Excel workbooks. This note explains what happens to the files and the small amount of data around the comparison. It is written to be read, not to be survived.</p>
+
+    <h2>What you send</h2>
+    <p>When you click <strong>Compare</strong>, the add-in sends the two workbooks you selected to the Yoraito comparison service over HTTPS. If you use the add-in inside Excel, the workbook you have open is sent together with the other version you choose. Nothing is sent until you click Compare.</p>
+
+    <h2>What we do with the files</h2>
+    <ul>
+      <li>The files are written to a private temporary directory for the duration of that one request.</li>
+      <li>The comparison engine reads them and produces the result.</li>
+      <li>The temporary directory is deleted immediately after the result is generated. It is not backed up, copied to a database, or used to train anything.</li>
+      <li>We do not ask you to create an account. We do not set advertising cookies. We do not sell data.</li>
+    </ul>
+    <p>If you download a report, the report is generated from the same request and sent to your browser. The report is yours; we do not keep a copy.</p>
+
+    <h2>What we log</h2>
+    <p>For security, capacity and debugging, the service records standard request information: the time, the request path, the response status, the file sizes, a random comparison reference, the number of changes found, and error traces if something fails. The hosting provider may also record the IP address that made the request. We do not log workbook names, cell contents, formulas or the files themselves.</p>
+
+    <h2>Who else is involved</h2>
+    <ul>
+      <li><strong>Railway</strong> hosts the comparison service and processes the request on our behalf.</li>
+      <li><strong>Microsoft</strong> serves the Office.js library that lets the add-in talk to Excel. Microsoft receives the standard technical information involved in loading that library under its own terms.</li>
+      <li><strong>GitHub</strong> hosts the source code and the Claude Desktop download. It does not receive the workbooks you compare.</li>
+    </ul>
+    <p>No AI provider receives your workbooks. The AI summary feature is not enabled on this hosted add-in.</p>
+
+    <h2>Where the service runs</h2>
+    <p>The pilot service runs on Railway in the United States. If your firm needs the files to stay in a specific country or inside its own Microsoft tenant, use the local Claude Desktop extension or ask about a firm-hosted deployment. We will document the region on this page before a public launch in a new region.</p>
+
+    <h2>Your choices</h2>
+    <p>Do not upload a workbook you are not allowed to share with a processor. For client files under a confidentiality obligation, check with the engagement partner first, or use the local extension. To ask a question or request deletion of a log entry, email <a href="mailto:privacy@yoraito.ai">privacy@yoraito.ai</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If this note changes in a way that affects what happens to your files, the new version will be posted here with a new effective date before the change takes effect.</p>
+
+    <p style="margin-top: 28px;"><a href="/">← Back to Yoraito Model Diff</a></p>
+  </div>
+</body>
+</html>

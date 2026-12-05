@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoraito Model Diff</title>
+  <link rel="icon" href="/assets/icon-32.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="pane">
+    <header class="pane-header">
+      <a class="brand" href="/" target="_blank" rel="noopener">
+        <img src="/assets/icon-32.png" alt="">
+        <span class="brand-name">Yoraito <span class="brand-product">Model Diff</span></span>
+      </a>
+      <a class="about" href="/" target="_blank" rel="noopener">About</a>
+    </header>
+
+    <main>
+      <section id="setup" aria-labelledby="setup-title">
+        <h1 id="setup-title">Compare two versions</h1>
+        <p class="lede">See values, formulas and structure that changed — and the cells that break.</p>
+
+        <div class="card" id="current-card">
+          <div class="step">1</div>
+          <div class="card-body">
+            <div class="card-label" id="current-label">This workbook</div>
+            <div class="card-value" id="current-name">Connecting to Excel…</div>
+            <div class="card-hint" id="current-hint">The comparison uses the saved version. Save first for the latest changes.</div>
+            <input class="file-input" id="file-a" type="file" accept=".xlsx,.xlsm,.csv" hidden>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="step">2</div>
+          <div class="card-body">
+            <label class="card-label" for="file-b" id="other-label">Other version</label>
+            <div class="card-value" id="file-b-name">Choose a workbook</div>
+            <input class="file-input" id="file-b" type="file" accept=".xlsx,.xlsm,.csv">
+          </div>
+        </div>
+
+        <fieldset class="orientation" id="orientation">
+          <legend>This workbook is the…</legend>
+          <label><input type="radio" name="orientation" value="newer" checked> Newer version</label>
+          <label><input type="radio" name="orientation" value="older"> Older version</label>
+        </fieldset>
+
+        <button class="btn btn-primary" id="compare" type="button">Compare workbooks</button>
+        <button class="btn btn-ghost" id="sample" type="button">Try a sample comparison</button>
+
+        <p class="privacy-note"><strong>Private by design.</strong> Files are processed on Yoraito’s server and deleted immediately. Nothing is stored. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
+        <div class="error-box" id="error" hidden role="alert"></div>
+      </section>
+
+      <section id="progress" class="progress" hidden aria-live="polite">
+        <div class="progress-row"><div class="spinner" aria-hidden="true"></div><span id="progress-title">Reading this workbook…</span></div>
+        <p class="progress-detail" id="progress-detail">Large models can take up to a minute.</p>
+      </section>
+
+      <section id="results" hidden aria-labelledby="result-title">
+        <div class="results-head">
+          <div class="eyebrow">Comparison complete</div>
+          <h2 id="result-title">—</h2>
+          <div class="file-pair" id="file-pair"></div>
+          <div class="file-pair" id="structure" hidden></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong id="stat-cells">—</strong><span>cells changed</span></div>
+          <div class="stat"><strong id="stat-added">—</strong><span>cells added</span></div>
+          <div class="stat"><strong id="stat-impact">—</strong><span>high-impact changes</span></div>
+          <div class="stat"><strong id="stat-checks">—</strong><span>items to review</span></div>
+        </div>
+
+        <div class="notice good" id="checks-good" hidden>No broken formulas or blank-row reads found in the new version.</div>
+        <div class="notice warn" id="checks-notice" hidden>
+          <strong id="checks-title">Some items need a look</strong>
+          <ul id="checks-list"></ul>
+        </div>
+
+        <div class="section-head">
+          <h3>Biggest changes</h3>
+          <span id="changes-count"></span>
+        </div>
+        <div class="changes" id="changes"></div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="download-html" type="button">Download full report (HTML)</button>
+          <button class="btn btn-ghost" id="download-xlsx" type="button">Download highlighted workbook</button>
+          <button class="btn btn-ghost" id="download-json" type="button">Download JSON</button>
+          <button class="btn btn-ghost" id="again" type="button">Compare another pair</button>
+        </div>
+        <p class="report-note" id="comparison-ref"></p>
+      </section>
+    </main>
+
+    <footer class="pane-footer">
+      Yoraito does not keep your files. <a href="/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="/support" target="_blank" rel="noopener">Support</a>
+    </footer>
+  </div>
+</body>
+</html>
