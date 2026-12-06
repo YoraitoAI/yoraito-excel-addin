@@ -55,10 +55,10 @@ The script uses LibreOffice to recalculate formulas so the saved values are pres
 
 ## Deploy on Railway
 
-The pilot project is `yoraito-excel` and the service is `web`. The repository has a `Dockerfile` and `railway.json`; Railway builds the image and health-checks `/api/health`.
+The repository has a `Dockerfile` and `railway.json`; Railway builds the image and health-checks `/api/health`.
 
 ```bash
-railway link --project yoraito-excel --service web
+railway link --project <your-project> --service <your-service>
 railway up
 railway domain
 ```
@@ -66,7 +66,7 @@ railway domain
 Set the public URL once the domain is known:
 
 ```bash
-railway variable set PUBLIC_BASE_URL=https://<your-domain> --service web
+railway variable set PUBLIC_BASE_URL=https://<your-domain> --service <your-service>
 ```
 
 `PUBLIC_BASE_URL` is used in the manifest and in the origin allowlist. Without it, the app falls back to the request host and forces HTTPS for non-local hosts.
