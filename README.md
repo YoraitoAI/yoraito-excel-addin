@@ -4,7 +4,7 @@ A hosted Excel add-in that compares two versions of a workbook — values, formu
 
 The add-in is a task pane served over public HTTPS. There is no local server, no certificate, and nothing for the accountant to install beyond the manifest. The comparison engine is the same one used by the CLI, the MCP server and the Claude Desktop extension.
 
-- **Public service:** `https://yoraito-excel-production.up.railway.app` (pilot)
+- **Public service:** `https://web-production-ed637524.up.railway.app` (pilot; custom domain pending)
 - **Claude Desktop (local, no cloud):** [claude-v0.1.0 release](https://github.com/YoraitoAI/yoraito-model-diff/releases/tag/claude-v0.1.0)
 - **License:** AGPL-3.0-only
 
@@ -126,11 +126,9 @@ scripts/make_samples.py  Rebuild the samples (LibreOffice recalculation)
 tests/test_app.py        API and manifest tests
 ```
 
-## AppSource
+## Distribution
 
-`docs/APPSOURCE.md` contains the listing copy, test instructions, permission justification and validation checklist. The add-in is deliberately usable without a test account: a reviewer can click **Try a sample comparison** and see a result without uploading a client file.
-
-A Partner Center account and Microsoft 365 tenant are still needed for a public listing. Those are account steps, not code steps.
+The add-in is deliberately usable without a test account: a reviewer can click **Try a sample comparison** and see a result without uploading a client file. A firm can deploy the manifest through the Microsoft 365 admin center, or a user can sideload it for a test. AppSource submission is a separate distribution step and is not required to run the add-in.
 
 ## Security
 

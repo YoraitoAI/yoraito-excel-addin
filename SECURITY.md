@@ -26,7 +26,7 @@ The engine itself lives in [YoraitoAI/yoraito-model-diff](https://github.com/Yor
 ## Known limits
 
 - The service is a public endpoint. There is no user account or tenant isolation in the pilot; files are separated per request and deleted, not stored.
-- Server logs and the hosting provider's logs may contain IP addresses and request metadata. See the [privacy note](https://yoraito-excel-production.up.railway.app/privacy) (replace with the production domain when it changes).
+- Server logs and the hosting provider's logs may contain IP addresses and request metadata. See the [privacy note](https://web-production-ed637524.up.railway.app/privacy) (replace with the production domain when it changes).
 - The pilot runs in one region (United States). A firm with data-residency requirements should use the local extension or a firm-hosted deployment.
 - A malicious workbook is still parsed by the engine. The engine applies zip-bomb, cell-count, size and time limits, but the parser is not a sandbox. Run the service with the container's memory limit and report parser issues upstream.
 

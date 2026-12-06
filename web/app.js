@@ -488,6 +488,19 @@
   /* Exports                                                           */
   /* ---------------------------------------------------------------- */
 
+  async function requestExport(fmt) {
+    if (!state.lastFiles) { throw new ApiError("Compare two workbooks first.", 0); }
+    var fd = new FormData();
+    fd.append("file_a", state.lastFiles.a, state.lastFiles.a.name || "before.xlsx");
+    fd.append("file_b", state.lastFiles.b, state.lastFiles.b.name || "after.xlsx");
+    var response = await fetchWithTimeout("/api/export/" + fmt, { method: "POST", body: fd }, 180000);
+    if (!response.ok) {
+      var payload = await safeJson(response);
+      throw new ApiError(payload.detail || "The report could not be prepared.", response.status, payload);
+    }
+    return response.blob();
+  }
+
   async function downloadExport(fmt, filename) {
     if (!state.lastFiles || state.busy) { return; }
     var button = fmt === "html" ? el["download-html"] : (fmt === "xlsx" ? el["download-xlsx"] : el["download-json"]);
@@ -496,16 +509,7 @@
     button.textContent = "Preparing…";
     hideError();
     try {
-      var fd = new FormData();
-      fd.append("file_a", state.lastFiles.a, state.lastFiles.a.name || "before.xlsx");
-      fd.append("file_b", state.lastFiles.b, state.lastFiles.b.name || "after.xlsx");
-      var response = await fetchWithTimeout("/api/export/" + fmt, { method: "POST", body: fd }, 180000);
-      if (!response.ok) {
-        var payload = await safeJson(response);
-        throw new ApiError(payload.detail || "The report could not be prepared.", response.status, payload);
-      }
-      var blob = await response.blob();
-      saveBlob(blob, filename);
+      saveBlob(await requestExport(fmt), filename);
     } catch (err) {
       showError(errorMessage(err));
     } finally {
